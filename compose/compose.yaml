@@ -10,6 +10,7 @@ include:
   - ../emby/compose.yaml
   - ../filebrowser/compose.yaml
   - ../syncthing/compose.yaml
+  - ../unifi/compose.yaml
 
 services:
   proxy:

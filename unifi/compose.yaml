@@ -1,0 +1,25 @@
+services:
+  unifi:
+    image: ghcr.io/goofball222/unifi
+    container_name: unifi
+    restart: always
+    network_mode: host
+    # ports:
+    #   - 3478:3478/udp
+    #   - 8080:8080
+    #   - 8443:8443
+    #   - 8880:8880
+#     Optional: Uncomment to enable speed tests from the UniFi iOS & Android apps
+#      - 6789:6789
+#     Optional: Uncomment for layer 2 broadcast discovery if container running on a host in the local LAN
+      # - 10001:10001/udp
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /mnt/media0/unifi/cert:/usr/lib/unifi/cert
+      - /mnt/media0/unifi/data:/usr/lib/unifi/data
+      - /mnt/media0/unifi/logs:/usr/lib/unifi/logs
+    environment:
+      TZ: 'Europe/Berlin'
+      PGID: 1000
+      PUID: 1000
+      RUN_CHOWN: false
