@@ -9,7 +9,7 @@ services:
       - GIDLIST=1000,44,105
     volumes:
       - /mnt/media0/emby/config:/config
-      - /mnt/media0/emby/media:/media
+      - /mirror-only/emby/media:/media
     ports:
       - 8096:8096
       - 8920:8920
