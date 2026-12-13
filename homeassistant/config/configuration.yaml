@@ -10,14 +10,6 @@ automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 172.16.0.0/12
-    - 192.168.0.0/16
-  ip_ban_enabled: true
-  login_attempts_threshold: 5
-
 homeassistant:
   auth_mfa_modules:
     - type: totp
